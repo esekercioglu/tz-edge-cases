@@ -1,13 +1,13 @@
 {
   "$schema": "./schema.json",
   "corpus": "tz-edge-cases",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tzdataVersion": "2026c",
-  "generatedAt": "2026-07-19T12:34:10+00:00",
+  "generatedAt": "2026-08-23T12:53:23+00:00",
   "notes": "Expected values are computed against IANA tzdata 2026c. Cases with stability=frozen concern past instants and will not change. Cases with stability=volatile concern future instants and must be re-verified on each tzdata release. volatileReason=future_rules: subject to government decree. volatileReason=pre_1970_build_variance: tzdb gives no stability guarantee for pre-1970 data, and answers differ between upstream and backzone builds of the same release.",
   "counts": {
-    "total": 45,
-    "frozen": 41,
+    "total": 68,
+    "frozen": 64,
     "volatile": 4,
     "volatileByReason": {
       "future_rules": 2,
@@ -417,6 +417,26 @@
       }
     },
     {
+      "id": "offset-monrovia-1971-neg004430",
+      "category": "sub_hour_offset",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Liberia kept -00:44:30 by law until January 1972: a legal offset with a seconds component. Unlike the pre-1970 LMT cases it is frozen, so a mismatch here is a real bug.",
+      "input": {
+        "localDateTime": "1971-06-15T12:00:00",
+        "zone": "Africa/Monrovia"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "1971-06-15T12:44:30+00:00",
+        "utcOffset": "-00:44:30",
+        "utcOffsetMinutes": -44.5,
+        "abbreviation": "MMT",
+        "isDst": false
+      }
+    },
+    {
       "id": "inverted-casablanca-before-ramadan-2024",
       "category": "inverted_dst",
       "stability": "frozen",
@@ -574,6 +594,46 @@
         "utcOffsetMinutes": -360.0,
         "abbreviation": "MDT",
         "isDst": true
+      }
+    },
+    {
+      "id": "rulechange-istanbul-2015-winter",
+      "category": "rule_change",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Istanbul in January 2015, still alternating: EET +02:00.",
+      "input": {
+        "localDateTime": "2015-01-15T12:00:00",
+        "zone": "Europe/Istanbul"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2015-01-15T10:00:00+00:00",
+        "utcOffset": "+02:00",
+        "utcOffsetMinutes": 120.0,
+        "abbreviation": "EET",
+        "isDst": false
+      }
+    },
+    {
+      "id": "rulechange-istanbul-2017-winter",
+      "category": "rule_change",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "January 2017: +03:00. Abolishing DST left the clocks an hour forward of where they used to be in winter — the opposite of Iran and Mexico, which settled on their standard offset.",
+      "input": {
+        "localDateTime": "2017-01-15T12:00:00",
+        "zone": "Europe/Istanbul"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2017-01-15T09:00:00+00:00",
+        "utcOffset": "+03:00",
+        "utcOffsetMinutes": 180.0,
+        "abbreviation": "+03",
+        "isDst": false
       }
     },
     {
@@ -755,6 +815,368 @@
         "utcOffsetMinutes": 321.1666666666667,
         "abbreviation": "MMT",
         "isDst": false
+      }
+    },
+    {
+      "id": "zerooffset-istanbul-2016-dst",
+      "category": "zero_offset_transition",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Türkiye's last summer of daylight saving: +03:00, DST flag set.",
+      "input": {
+        "localDateTime": "2016-07-15T12:00:00",
+        "zone": "Europe/Istanbul"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2016-07-15T09:00:00+00:00",
+        "utcOffset": "+03:00",
+        "utcOffsetMinutes": 180.0,
+        "abbreviation": "EEST",
+        "isDst": true
+      }
+    },
+    {
+      "id": "zerooffset-istanbul-2017-permanent",
+      "category": "zero_offset_transition",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "The same +03:00 a year later, DST flag now clear and the abbreviation changed EEST to +03. The September 2016 transition moved no clocks at all.",
+      "input": {
+        "localDateTime": "2017-07-15T12:00:00",
+        "zone": "Europe/Istanbul"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2017-07-15T09:00:00+00:00",
+        "utcOffset": "+03:00",
+        "utcOffsetMinutes": 180.0,
+        "abbreviation": "+03",
+        "isDst": false
+      }
+    },
+    {
+      "id": "zerooffset-asuncion-2024-dst",
+      "category": "zero_offset_transition",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Paraguay began daylight saving as usual in October 2024: -03:00, DST set.",
+      "input": {
+        "localDateTime": "2024-10-10T12:00:00",
+        "zone": "America/Asuncion"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2024-10-10T15:00:00+00:00",
+        "utcOffset": "-03:00",
+        "utcOffsetMinutes": -180.0,
+        "abbreviation": "-03",
+        "isDst": true
+      }
+    },
+    {
+      "id": "zerooffset-asuncion-2024-permanent",
+      "category": "zero_offset_transition",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Nine days later Paraguay made that offset permanent. Same -03:00, DST flag clear, no clock movement.",
+      "input": {
+        "localDateTime": "2024-10-20T12:00:00",
+        "zone": "America/Asuncion"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2024-10-20T15:00:00+00:00",
+        "utcOffset": "-03:00",
+        "utcOffsetMinutes": -180.0,
+        "abbreviation": "-03",
+        "isDst": false
+      }
+    },
+    {
+      "id": "zerooffset-guam-2000-gst",
+      "category": "zero_offset_transition",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Guam as GST, +10:00, no DST.",
+      "input": {
+        "localDateTime": "2000-12-01T12:00:00",
+        "zone": "Pacific/Guam"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2000-12-01T02:00:00+00:00",
+        "utcOffset": "+10:00",
+        "utcOffsetMinutes": 600.0,
+        "abbreviation": "GST",
+        "isDst": false
+      }
+    },
+    {
+      "id": "zerooffset-guam-2001-chst",
+      "category": "zero_offset_transition",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Renamed to ChST. Offset and DST flag both unchanged — the abbreviation is the only thing that moved.",
+      "input": {
+        "localDateTime": "2001-01-15T12:00:00",
+        "zone": "Pacific/Guam"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2001-01-15T02:00:00+00:00",
+        "utcOffset": "+10:00",
+        "utcOffsetMinutes": 600.0,
+        "abbreviation": "ChST",
+        "isDst": false
+      }
+    },
+    {
+      "id": "negativedst-dublin-january",
+      "category": "negative_dst",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Irish Standard Time is the SUMMER offset. Winter GMT is modelled as negative daylight saving, so isDst is true in January at +00:00.",
+      "input": {
+        "localDateTime": "2024-01-15T12:00:00",
+        "zone": "Europe/Dublin"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2024-01-15T12:00:00+00:00",
+        "utcOffset": "+00:00",
+        "utcOffsetMinutes": 0.0,
+        "abbreviation": "GMT",
+        "isDst": true
+      }
+    },
+    {
+      "id": "negativedst-dublin-july",
+      "category": "negative_dst",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "July is +01:00 IST with isDst false — inverted relative to every other EU zone, which flag their summer offset as DST.",
+      "input": {
+        "localDateTime": "2024-07-15T12:00:00",
+        "zone": "Europe/Dublin"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2024-07-15T11:00:00+00:00",
+        "utcOffset": "+01:00",
+        "utcOffsetMinutes": 60.0,
+        "abbreviation": "IST",
+        "isDst": false
+      }
+    },
+    {
+      "id": "negativedst-windhoek-2016-january",
+      "category": "negative_dst",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Namibia before 2017: January is CAT +02:00 with isDst false.",
+      "input": {
+        "localDateTime": "2016-01-15T12:00:00",
+        "zone": "Africa/Windhoek"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2016-01-15T10:00:00+00:00",
+        "utcOffset": "+02:00",
+        "utcOffsetMinutes": 120.0,
+        "abbreviation": "CAT",
+        "isDst": false
+      }
+    },
+    {
+      "id": "negativedst-windhoek-2016-june",
+      "category": "negative_dst",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "June is WAT +01:00 with isDst TRUE. The winter offset carries the DST flag, and 'West Africa Time' is the daylight-saving name.",
+      "input": {
+        "localDateTime": "2016-06-15T12:00:00",
+        "zone": "Africa/Windhoek"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2016-06-15T11:00:00+00:00",
+        "utcOffset": "+01:00",
+        "utcOffsetMinutes": 60.0,
+        "abbreviation": "WAT",
+        "isDst": true
+      }
+    },
+    {
+      "id": "offsetmove-almaty-2024-before",
+      "category": "offset_move",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Kazakhstan at +06:00 before unifying its two zones.",
+      "input": {
+        "localDateTime": "2024-02-15T12:00:00",
+        "zone": "Asia/Almaty"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2024-02-15T06:00:00+00:00",
+        "utcOffset": "+06:00",
+        "utcOffsetMinutes": 360.0,
+        "abbreviation": "+06",
+        "isDst": false
+      }
+    },
+    {
+      "id": "offsetmove-almaty-2024-after",
+      "category": "offset_move",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "+05:00 afterwards. The transition fell on 29 February — a standard-offset change, no DST anywhere near it, on a leap day.",
+      "input": {
+        "localDateTime": "2024-03-15T12:00:00",
+        "zone": "Asia/Almaty"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2024-03-15T07:00:00+00:00",
+        "utcOffset": "+05:00",
+        "utcOffsetMinutes": 300.0,
+        "abbreviation": "+05",
+        "isDst": false
+      }
+    },
+    {
+      "id": "offsetmove-caracas-2016-before",
+      "category": "offset_move",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Venezuela at -04:30, a sub-hour STANDARD offset.",
+      "input": {
+        "localDateTime": "2016-04-15T12:00:00",
+        "zone": "America/Caracas"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2016-04-15T16:30:00+00:00",
+        "utcOffset": "-04:30",
+        "utcOffsetMinutes": -270.0,
+        "abbreviation": "-0430",
+        "isDst": false
+      }
+    },
+    {
+      "id": "offsetmove-caracas-2016-after",
+      "category": "offset_move",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Retired to -04:00 in May 2016. A hardcoded offset table written before then is still wrong today.",
+      "input": {
+        "localDateTime": "2016-06-15T12:00:00",
+        "zone": "America/Caracas"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2016-06-15T16:00:00+00:00",
+        "utcOffset": "-04:00",
+        "utcOffsetMinutes": -240.0,
+        "abbreviation": "-04",
+        "isDst": false
+      }
+    },
+    {
+      "id": "offsetmove-famagusta-2017-plus03",
+      "category": "offset_move",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Northern Cyprus followed Türkiye to permanent +03:00 in 2016.",
+      "input": {
+        "localDateTime": "2017-01-15T12:00:00",
+        "zone": "Asia/Famagusta"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2017-01-15T09:00:00+00:00",
+        "utcOffset": "+03:00",
+        "utcOffsetMinutes": 180.0,
+        "abbreviation": "+03",
+        "isDst": false
+      }
+    },
+    {
+      "id": "offsetmove-famagusta-2018-reverted",
+      "category": "offset_move",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Then reverted to EET +02:00 in October 2017 — the same decision taken and untaken thirteen months apart, while Istanbul kept +03:00.",
+      "input": {
+        "localDateTime": "2018-01-15T12:00:00",
+        "zone": "Asia/Famagusta"
+      },
+      "expected": {
+        "exists": true,
+        "occurrences": 1,
+        "instantUtc": "2018-01-15T10:00:00+00:00",
+        "utcOffset": "+02:00",
+        "utcOffsetMinutes": 120.0,
+        "abbreviation": "EET",
+        "isDst": false
+      }
+    },
+    {
+      "id": "gap-cairo-midnight-2023",
+      "category": "gap",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Egypt re-adopted DST in 2023 and transitions at midnight, so 28 April has no 00:xx hour: the local day starts at 01:00.",
+      "input": {
+        "localDateTime": "2023-04-28T00:30:00",
+        "zone": "Africa/Cairo"
+      },
+      "expected": {
+        "exists": false,
+        "gapStart": "2023-04-28T00:00:00",
+        "gapEnd": "2023-04-28T01:00:00",
+        "gapMinutes": 60.0,
+        "resolutions": {
+          "shiftBackward": "2023-04-27T23:30:00+02:00",
+          "shiftForward": "2023-04-28T01:30:00+03:00"
+        }
+      }
+    },
+    {
+      "id": "gap-casey-3hour-2020",
+      "category": "gap",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Casey shifts by three hours, the largest routine jump in the database — larger than Troll's two.",
+      "input": {
+        "localDateTime": "2020-10-04T01:30:00",
+        "zone": "Antarctica/Casey"
+      },
+      "expected": {
+        "exists": false,
+        "gapStart": "2020-10-04T00:01:00.644531",
+        "gapEnd": "2020-10-04T03:01:00.644531",
+        "gapMinutes": 180.0,
+        "resolutions": {
+          "shiftBackward": "2020-10-03T22:30:00+08:00",
+          "shiftForward": "2020-10-04T04:30:00+11:00"
+        }
       }
     },
     {
@@ -985,6 +1407,48 @@
         "toLocalDateTime": "2024-06-14T14:00:00",
         "offsetDeltaMinutes": -1200.0,
         "dayShift": -1
+      }
+    },
+    {
+      "id": "conv-kiritimati-midway-25h",
+      "category": "conversion",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "+14:00 to -11:00: the widest spread in use, 25 hours, landing on the previous calendar day.",
+      "input": {
+        "localDateTime": "2024-06-15T10:00:00",
+        "fromZone": "Pacific/Kiritimati",
+        "toZone": "Pacific/Midway",
+        "fold": 0
+      },
+      "expected": {
+        "instantUtc": "2024-06-14T20:00:00+00:00",
+        "fromUtcOffset": "+14:00",
+        "toUtcOffset": "-11:00",
+        "toLocalDateTime": "2024-06-14T09:00:00",
+        "offsetDeltaMinutes": -1500.0,
+        "dayShift": -1
+      }
+    },
+    {
+      "id": "conv-istanbul-athens-divergence",
+      "category": "conversion",
+      "stability": "frozen",
+      "volatileReason": null,
+      "description": "Istanbul and Athens shared EET/EEST until September 2016. Afterwards they differ by an hour in winter and not at all in summer.",
+      "input": {
+        "localDateTime": "2017-01-15T12:00:00",
+        "fromZone": "Europe/Istanbul",
+        "toZone": "Europe/Athens",
+        "fold": 0
+      },
+      "expected": {
+        "instantUtc": "2017-01-15T09:00:00+00:00",
+        "fromUtcOffset": "+03:00",
+        "toUtcOffset": "+02:00",
+        "toLocalDateTime": "2017-01-15T11:00:00",
+        "offsetDeltaMinutes": -60.0,
+        "dayShift": 0
       }
     }
   ]

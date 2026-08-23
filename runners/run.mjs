@@ -65,7 +65,8 @@ const fmtOffset = (ms) => {
 const corpus = JSON.parse(readFileSync(process.argv[2] ?? "fixtures.json", "utf8"));
 let pass = 0;
 const failures = [];
-const drift = [];   // volatile cases: tzdata release disagreement, not a bug
+const drift = [];
+const unrunnable = [];   // volatile cases: tzdata release disagreement, not a bug
 
 const stability = Object.fromEntries(corpus.cases.map((c) => [c.id, c.stability]));
 const reason = Object.fromEntries(corpus.cases.map((c) => [c.id, c.volatileReason]));
@@ -98,6 +99,13 @@ for (const c of corpus.cases) {
     if (e.occurrences === 1 && instants.length === 1) {
       check(c.id, "offset", fmtOffset(offsetAt(instants[0], c.input.zone)),
         e.utcOffset);
+      // No JS API exposes the DST flag. The usual workaround -- compare this
+      // offset against the zone's January and July offsets and call the larger
+      // one "DST" -- gives the wrong answer for Europe/Dublin and pre-2017
+      // Africa/Windhoek, where the flag sits on the LOWER offset, and no answer
+      // at all where a transition leaves the offset unchanged. So we count the
+      // assertion as unrunnable here rather than fake it.
+      if ("isDst" in e) unrunnable.push(`${c.id} [isDst]`);
     }
     if (e.occurrences === 2 && instants.length === 2) {
       check(c.id, "firstOffset",
@@ -110,6 +118,10 @@ for (const c of corpus.cases) {
 
 console.log(`tzdata ${corpus.tzdataVersion} | ${corpus.cases.length} cases`);
 console.log(`assertions passed: ${pass}, failed: ${failures.length}`);
+if (unrunnable.length) {
+  console.log(`\n${unrunnable.length} assertion(s) this platform cannot express:`);
+  console.log("  JavaScript has no DST-flag accessor; see the isDst note in README.");
+}
 for (const f of failures) console.log("  FAIL " + f);
 if (drift.length) {
   console.log(`\ntzdata drift on volatile cases: ${drift.length}`);

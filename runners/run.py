@@ -82,6 +82,12 @@ def main(path):
                       e["utcOffset"])
                 check(c["id"], "instant", instants[0].astimezone(UTC).isoformat(),
                       e["instantUtc"])
+                # The DST flag is the only assertable signal for a transition
+                # that does not move the offset, and the only one that catches
+                # a zone whose DST flag sits on its LOWER offset. Unlike the
+                # abbreviation, tzdb keeps it stable, so it is safe to assert.
+                if "isDst" in e:
+                    check(c["id"], "isDst", bool(instants[0].dst()), e["isDst"])
             if e["occurrences"] == 2 and len(instants) == 2:
                 check(c["id"], "firstOffset", offset_str(instants[0].utcoffset()),
                       e["first"]["utcOffset"])
